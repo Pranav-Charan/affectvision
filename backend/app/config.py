@@ -80,6 +80,7 @@ def _default_allowed_origins() -> tuple[str, ...]:
         "http://127.0.0.1:5173",
         "http://localhost:4173",
         "http://127.0.0.1:4173",
+        "https://affectvision.vercel.app",
     )
     extra_raw = os.getenv("AFFECTVISION_ALLOWED_ORIGINS", "").strip()
     if not extra_raw:

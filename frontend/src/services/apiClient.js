@@ -5,8 +5,20 @@
  */
 import { EMOTION_ORDER } from "../data/affectVisionData.js";
 
-const DEFAULT_API_URL = "http://127.0.0.1:8000";
+const DEFAULT_LOCAL_API_URL = "http://127.0.0.1:8000";
+const DEFAULT_PROD_API_URL = "/api";
 const REQUEST_TIMEOUT_MS = 12_000;
+
+function resolveDefaultApiUrl() {
+  if (typeof window !== "undefined") {
+    const host = window.location?.hostname || "";
+    if (host === "localhost" || host === "127.0.0.1") {
+      return DEFAULT_LOCAL_API_URL;
+    }
+    return DEFAULT_PROD_API_URL;
+  }
+  return DEFAULT_LOCAL_API_URL;
+}
 
 function isFiniteProbability(value) {
   return typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= 1;
@@ -99,7 +111,7 @@ export class AffectVisionApiClient {
       baseUrl ||
       (typeof window !== "undefined" && window.AFFECTVISION_API_URL) ||
       import.meta.env?.VITE_API_URL ||
-      DEFAULT_API_URL;
+      resolveDefaultApiUrl();
     this.baseUrl = String(resolved).replace(/\/+$/, "");
   }
 

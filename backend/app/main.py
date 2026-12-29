@@ -63,6 +63,7 @@ def get_model_service(request: Request) -> EmotionModelProvider:
     return provider
 
 
+@app.get("/status", response_model=HealthResponse, include_in_schema=False)
 @app.get("/health", response_model=HealthResponse)
 def health_check(request: Request) -> HealthResponse:
     provider: EmotionModelProvider | None = getattr(request.app.state, "model_service", None)
