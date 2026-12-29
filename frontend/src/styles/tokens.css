@@ -1,0 +1,74 @@
+/* AffectVision Design System Tokens */
+:root {
+  /* Surfaces */
+  --bg-page: #ffffff;
+  --bg-subtle: #f7f8fc;
+  --bg-muted: #f0f3fa;
+  --bg-card: #ffffff;
+  --bg-navy: #0b1221;
+  --bg-navy-soft: #131c31;
+
+  /* Ink */
+  --ink-primary: #0b1221;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+  --ink-subtle: #94a3b8;
+
+  /* Brand accents */
+  --blue: #2563eb;
+  --blue-light: #3b82f6;
+  --blue-soft: #eff6ff;
+  --violet: #7c3aed;
+  --violet-light: #8b5cf6;
+  --violet-soft: #f5f3ff;
+  --gradient-brand: linear-gradient(135deg, #2563eb 0%, #6d28d9 100%);
+  --gradient-brand-hover: linear-gradient(135deg, #1d4ed8 0%, #5b21b6 100%);
+  --gradient-soft: linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(124, 58, 237, 0.08) 100%);
+
+  /* Semantic */
+  --success: #059669;
+  --success-soft: #ecfdf5;
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+
+  /* Emotion accents */
+  --emo-angry: #ef4444;
+  --emo-disgust: #10b981;
+  --emo-fear: #8b5cf6;
+  --emo-happy: #f59e0b;
+  --emo-neutral: #64748b;
+  --emo-sad: #3b82f6;
+  --emo-surprise: #ec4899;
+
+  /* Borders & shadows */
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 14px 36px -10px rgba(15, 23, 42, 0.10), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 28px 60px -16px rgba(15, 23, 42, 0.14), 0 8px 20px -8px rgba(37, 99, 235, 0.10);
+  --shadow-brand: 0 10px 26px -6px rgba(37, 99, 235, 0.42);
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 30px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout */
+  --container-max: 1200px;
+  --nav-height: 76px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-out);
+  --transition-base: 280ms var(--ease-out);
+}

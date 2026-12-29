@@ -1,0 +1,20 @@
+# Dependencies & build outputs
+frontend/node_modules/
+frontend/dist/
+backend/.venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Training checkpoints (not required for deployment; ONNX models in models/ ARE tracked)
+ml/artifacts/*.pt
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
