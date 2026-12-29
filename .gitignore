@@ -1,20 +1,28 @@
-# Dependencies & build outputs
-frontend/node_modules/
-frontend/dist/
-backend/.venv/
-.venv/
-__pycache__/
-*.pyc
-.pytest_cache/
+# Root .gitignore for AffectVision
 
-# Environment files
+# Dependencies & build artifacts
+**/node_modules/
+**/dist/
+**/.venv/
+**/venv/
+**/__pycache__/
+*.py[cod]
+**/.pytest_cache/
+
+# Local environment files (never commit secrets; keep .env.example tracked)
 .env
 .env.local
 .env.*.local
+**/.env
+**/.env.local
+**/.env.*.local
 
-# Training checkpoints (not required for deployment; ONNX models in models/ ARE tracked)
-ml/artifacts/*.pt
+# Large training checkpoints (runtime ONNX files in backend/models/ stay tracked)
+backend/ml/artifacts/*.pt
 
-# OS / editor noise
+# OS & editor files
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
+*.log

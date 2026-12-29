@@ -3,13 +3,13 @@ services:
     name: affectvision-api
     runtime: docker
     plan: free
-    dockerfilePath: ./Dockerfile
-    dockerContext: .
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
     healthCheckPath: /health
     envVars:
       - key: AFFECTVISION_MODEL_MODE
         value: onnx
       - key: AFFECTVISION_ONNX_PATH
-        value: /app/models/affectvision_senet.onnx
+        value: models/affectvision_senet.onnx
       - key: AFFECTVISION_ALLOWED_ORIGINS
         sync: false

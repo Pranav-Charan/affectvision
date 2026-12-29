@@ -4,17 +4,15 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     AFFECTVISION_MODEL_MODE=onnx \
-    AFFECTVISION_ONNX_PATH=/app/models/affectvision_senet.onnx
+    AFFECTVISION_ONNX_PATH=models/affectvision_senet.onnx
 
 WORKDIR /app
 
-COPY backend/requirements.txt ./backend/requirements.txt
-RUN pip install --upgrade pip && pip install -r backend/requirements.txt
+COPY requirements.txt ./requirements.txt
+RUN pip install --upgrade pip && pip install -r requirements.txt
 
-COPY backend/app ./backend/app
+COPY app ./app
 COPY models ./models
-
-WORKDIR /app/backend
 
 EXPOSE 8000
 

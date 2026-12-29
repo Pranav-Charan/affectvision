@@ -37,9 +37,9 @@ RAF_LABEL_TO_EMOTION = {
 }
 EMOTION_TO_INDEX = {name: i for i, name in enumerate(CLASS_NAMES)}
 DEFAULT_DATASET_ROOT = Path(r"D:\AffectVision-Research\dataset\raf_db")
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-ARTIFACTS_DIR = PROJECT_ROOT / "ml" / "artifacts"
-EXPORT_ONNX_PATH = PROJECT_ROOT / "models" / "affectvision_senet.onnx"
+BACKEND_ROOT = Path(__file__).resolve().parents[1]
+ARTIFACTS_DIR = BACKEND_ROOT / "ml" / "artifacts"
+EXPORT_ONNX_PATH = BACKEND_ROOT / "models" / "affectvision_senet.onnx"
 
 
 def seed_everything(seed: int) -> None:

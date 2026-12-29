@@ -19,8 +19,8 @@ import numpy as np
 
 from .base import InvalidImageError
 
-PROJECT_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_YUNET_PATH = PROJECT_ROOT / "models" / "face_detection_yunet_2023mar.onnx"
+BACKEND_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_YUNET_PATH = BACKEND_ROOT / "models" / "face_detection_yunet_2023mar.onnx"
 
 # Exact measured canonical 5-landmark template from 269/280 RAF-DB *_aligned.jpg portraits
 # [right_eye, left_eye, nose_tip, right_mouth, left_mouth]

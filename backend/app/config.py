@@ -1,9 +1,9 @@
 """Application settings and canonical AffectVision configuration.
 
-Default mode is now `onnx`, loading the newly trained AffectVisionSENet model
-from `<project_root>/models/affectvision_senet.onnx`. You can still switch modes
-using AFFECTVISION_MODEL_MODE=mock|unconnected|onnx and override the model path
-with AFFECTVISION_ONNX_PATH.
+Reads optional environment overrides from `backend/.env` (without overriding
+real OS environment variables set by Render or your shell).
+
+Default mode is `onnx`, loading `backend/models/affectvision_senet.onnx`.
 """
 
 from dataclasses import dataclass, field
@@ -23,8 +23,29 @@ EMOTION_CATEGORIES: tuple[str, ...] = (
 
 SUPPORTED_MODEL_MODES: tuple[str, ...] = ("mock", "unconnected", "onnx")
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_ONNX_MODEL_PATH = PROJECT_ROOT / "models" / "affectvision_senet.onnx"
+BACKEND_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_ONNX_MODEL_PATH = BACKEND_ROOT / "models" / "affectvision_senet.onnx"
+
+
+def _load_dotenv(env_path: Path) -> None:
+    """Minimal zero-dependency .env loader that preserves existing OS env vars."""
+    if not env_path.is_file():
+        return
+    try:
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key:
+                os.environ.setdefault(key, value)
+    except OSError:
+        pass
+
+
+_load_dotenv(BACKEND_ROOT / ".env")
 
 
 def _default_model_mode() -> str:
@@ -35,10 +56,13 @@ def _default_model_mode() -> str:
 
 
 def _default_onnx_path() -> Path | None:
-    """Resolve explicit AFFECTVISION_ONNX_PATH or default project ONNX model."""
+    """Resolve explicit AFFECTVISION_ONNX_PATH (relative to backend/) or default."""
     configured = os.getenv("AFFECTVISION_ONNX_PATH", "").strip()
     if configured:
-        return Path(configured).expanduser().resolve()
+        candidate = Path(configured).expanduser()
+        if not candidate.is_absolute():
+            candidate = BACKEND_ROOT / candidate
+        return candidate.resolve()
     if _default_model_mode() == "onnx":
         return DEFAULT_ONNX_MODEL_PATH.resolve()
     return None
